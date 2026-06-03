@@ -7,10 +7,10 @@
 локальным кэшем.
 
 <p float="left">
-  <img src="/preview/home.jpg" width="220" />
-  <img src="/preview/search_google.jpg" width="220" />
-  <img src="/preview/search_apple.jpg" width="220" />
-  <img src="/preview/language_filter.jpg" width="220" />
+  <img src="./preview/home.jpg" width="220" />
+  <img src="./preview/search_google.jpg" width="220" />
+  <img src="./preview/search_apple.jpg" width="220" />
+  <img src="./preview/language_filter.jpg" width="220" />
 </p>
 
 ## Что внутри
