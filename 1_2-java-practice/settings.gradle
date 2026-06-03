@@ -1,0 +1,8 @@
+rootProject.name = 'mipt-java-practice'
+
+include "2-rabbitmq-manager"
+include "2-rabbitmq-worker"
+include "3-backward-compatibility"
+include "4-delivery-guarantees-producer"
+include "4-delivery-guarantees-consumer"
+include "6-transactional-outbox"

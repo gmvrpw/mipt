@@ -1,0 +1,53 @@
+version: "3"
+services:
+  manager:
+    build: 2-rabbitmq-manager/
+    container_name: 2-rabbitmq-manager
+    depends_on:
+      - manager-database
+      - broker
+    ports:
+      - "${MANAGER_PORT}:${MANAGER_PORT}"
+    environment:
+      - SERVER_PORT=${MANAGER_PORT}
+      - SPRING_RABBITMQ_HOST=broker
+      - SPRING_RABBITMQ_PORT=${BROKER_PORT}
+      - SPRING_CONNECTION_TIMEOUT=0
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://manager-database:${MANAGER_DB_PORT}/${MANAGER_DB_DATABASE}
+      - SPRING_DATASOURCE_USERNAME=${MANAGER_DB_USERNAME}
+      - SPRING_DATASOURCE_PASSWORD=${MANAGER_DB_PASSWORD}
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=create
+
+  worker:
+    build: 2-rabbitmq-worker/
+    container_name: 2-rabbitmq-worker1
+    depends_on:
+      - broker
+    environment:
+      - SERVER_PORT=${WORKER1_PORT}
+      - SPRING_RABBITMQ_HOST=broker
+      - SPRING_RABBITMQ_PORT=${BROKER_PORT}
+      - SPRING_CONNECTION_TIMEOUT=0
+
+  manager-database:
+    image: postgres
+    restart: always
+    container_name: 2-rabbitmq-manager-database
+    expose:
+      - ${MANAGER_DB_PORT}
+    environment:
+      POSTGRES_DB: ${MANAGER_DB_DATABASE}
+      POSTGRES_USER: ${MANAGER_DB_USERNAME}
+      POSTGRES_PASSWORD: ${MANAGER_DB_PASSWORD}
+
+  broker:
+    image: rabbitmq:3
+    restart: always
+    container_name: 2-rabbitmq-broker
+    expose:
+      - ${BROKER_PORT}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:${BROKER_PORT}"]
+      interval: 30s
+      timeout: 10s
+      retries: 5

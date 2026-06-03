@@ -1,0 +1,17 @@
+.popup {
+    position: fixed;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    min-width: 320px;
+    height: 100vh;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--clr-ntrl-dkr-50);
+    visibility: visible;
+    opacity: 1;
+    transition: linear opacity 200ms 0ms, visibility 0ms 0ms;
+}

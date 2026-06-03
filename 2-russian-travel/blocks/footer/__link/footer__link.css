@@ -1,0 +1,9 @@
+.footer__link {
+    text-decoration: none;
+    color: var(--clr-ntrl-ltr);
+    transition: opacity linear 100ms;
+}
+
+.footer__link:hover {
+    opacity: 0.8;
+}

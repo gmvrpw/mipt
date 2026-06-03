@@ -1,0 +1,7 @@
+.header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: calc(16px + 8 * var(--norm-xs)) 0;
+    min-height: calc(42px + 10 * var(--norm-xs));
+}

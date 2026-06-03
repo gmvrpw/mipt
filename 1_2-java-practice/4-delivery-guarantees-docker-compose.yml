@@ -1,0 +1,37 @@
+version: "3"
+services:
+  consumer:
+    build: 4-delivery-guarantees-consumer/
+    container_name: 4-delivery-guarantees-consumer
+    depends_on:
+      - consumer-database
+    environment:
+      - SERVER_PORT=${CONSUMER_PORT}
+      - SPRING_CONNECTION_TIMEOUT=0
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://consumer-database:${CONSUMER_DB_PORT}/${CONSUMER_DB_DATABASE}
+      - SPRING_DATASOURCE_USERNAME=${CONSUMER_DB_USERNAME}
+      - SPRING_DATASOURCE_PASSWORD=${CONSUMER_DB_PASSWORD}
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=create
+
+  producer:
+    build: 4-delivery-guarantees-producer/
+    container_name: 4-delivery-guarantees-producer
+    ports:
+      - "${PRODUCER_PORT}:${PRODUCER_PORT}"
+    environment:
+      - SERVER_PORT=${PRODUCER_PORT}
+      - CONSUMER_URL=http://consumer:${CONSUMER_PORT}/message/consume
+      - SPRING_CONNECTION_TIMEOUT=0
+      - CUSTOM_REST_CONNECTION_CONNECTION_REQUEST_TIMEOUT=5000
+      - CUSTOM_REST_CONNECTION_CONNECT_TIMEOUT=5000
+      - CUSTOM_REST_CONNECTION_READ_TIMEOUT=5000
+
+  consumer-database:
+    image: postgres
+    container_name: 4-delivery-guarantees-consumer-database
+    expose:
+      - ${CONSUMER_DB_PORT}
+    environment:
+      POSTGRES_DB: ${CONSUMER_DB_DATABASE}
+      POSTGRES_USER: ${CONSUMER_DB_USERNAME}
+      POSTGRES_PASSWORD: ${CONSUMER_DB_PASSWORD}

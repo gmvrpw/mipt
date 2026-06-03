@@ -1,0 +1,37 @@
+version: "3"
+services:
+  user-service:
+    build: 6-transactional-outbox
+    container_name: 6-transactional-outbox
+    depends_on:
+      - user-service-database
+      - broker
+    ports:
+      - "${USER_SERVICE_PORT}:${USER_SERVICE_PORT}"
+    environment:
+      - SERVER_PORT=${USER_SERVICE_PORT}
+      - SPRING_RABBITMQ_HOST=broker
+      - SPRING_RABBITMQ_PORT=${BROKER_PORT}
+      - SPRING_CONNECTION_TIMEOUT=0
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://user-service-database:${MANAGER_DB_PORT}/${USER_SERVICE_DB_DATABASE}
+      - SPRING_DATASOURCE_USERNAME=${USER_SERVICE_DB_USERNAME}
+      - SPRING_DATASOURCE_PASSWORD=${USER_SERVICE_DB_PASSWORD}
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=create
+
+  user-service-database:
+    image: postgres
+    restart: always
+    container_name: 6-transactional-outbox-database
+    expose:
+      - ${USER_SERVICE_DB_PORT}
+    environment:
+      POSTGRES_DB: ${USER_SERVICE_DB_DATABASE}
+      POSTGRES_USER: ${USER_SERVICE_DB_USERNAME}
+      POSTGRES_PASSWORD: ${USER_SERVICE_DB_PASSWORD}
+
+  broker:
+    image: rabbitmq:3
+    restart: always
+    container_name: 6-transactional-outbox-broker
+    expose:
+      - ${BROKER_PORT}
